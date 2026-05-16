@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.26
+pydantic>=2.0
+python-multipart>=0.0.9
+rapidfuzz>=3.6
