@@ -42,6 +42,15 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
+
+# Load .env file if it exists
+if os.path.exists(".env"):
+    with open(".env") as f:
+        for line in f:
+            if "=" in line and not line.startswith("#"):
+                k, v = line.strip().split("=", 1)
+                os.environ.setdefault(k, v)
+
 _APP_DIR = Path(__file__).resolve().parent
 MAX_PRODUCTS_PER_DIVISION = 1500
 
